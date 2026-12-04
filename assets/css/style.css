@@ -20,7 +20,7 @@ h2{font-size:clamp(44px,5.4vw,88px)}
 
 .side{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));display:flex;flex-direction:column;justify-content:center;z-index:3;pointer-events:none}
 /* la scacchiera sta in un riquadro che finisce sulla linea del percorso: JS le dà il colore di ciò che ha dietro */
-.tabbox{--face:#243357;position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;margin-right:13px;padding:30px 14px 28px 0;background:var(--face);box-shadow:0 18px 40px #0b16341f;pointer-events:auto}
+.tabbox{--face:#243357;position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;margin-right:13px;padding:30px 14px 28px 0;background:var(--face);box-shadow:0 -10px 22px -6px #0b163433,0 14px 28px -6px #0b163440;clip-path:inset(-60px 0);pointer-events:auto}
 /* nel resto della colonna: la partita come percorso, con una tappa per sezione */
 .rail{z-index:2;position:absolute;top:40px;bottom:40px;right:12px;width:3px}
 .rail>span{position:absolute;inset:0;border-radius:3px;overflow:hidden}
@@ -57,7 +57,7 @@ main:focus,section:focus{outline:none}
 html:not(.js) .side{display:none}
 html:not(.js) .layout{display:block}
 .board{width:min(100% - 40px,250px,32vh)}
-.board{position:relative;aspect-ratio:1;background:conic-gradient(#6c7fa6 25%,#d9d4cc 0 50%,#6c7fa6 0 75%,#d9d4cc 0) 0 0/25% 25%;border:6px solid #0b163426;box-sizing:content-box;cursor:pointer}
+.board{position:relative;aspect-ratio:1;background:conic-gradient(#6c7fa6 25%,#d9d4cc 0 50%,#6c7fa6 0 75%,#d9d4cc 0) 0 0/25% 25%;border:6px solid #0b163473;box-sizing:content-box;cursor:pointer}
 .still .pc{transition:none!important}
 .moverow{display:none}
 .pc{position:absolute;width:12.5%;height:12.5%;transition:left .42s ease,top .42s ease,opacity .3s}
