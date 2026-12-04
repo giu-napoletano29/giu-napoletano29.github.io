@@ -20,14 +20,13 @@
     'meta.description': 'Software engineer and cloud engineer based in Bari, Italy. Web applications, business software, integrations and cloud architectures, from process analysis to production.',
     'a11y.skip': 'Skip to content',
     'a11y.nav': 'Main menu',
-    'a11y.board': 'Chessboard that follows the page',
+    'a11y.board': 'Replay the move on the chessboard',
     'a11y.langs': 'Languages spoken',
     'nav.about': 'About',
     'nav.work': 'Work',
     'nav.services': 'Services',
     'nav.experience': 'Experience',
     'nav.contact': 'Contact',
-    'chess.again': 'Replay the move',
     'chess.credit': 'Morphy vs. Brunswick and Isouard, Paris 1858',
     'about.lead': 'Software engineer and cloud engineer. I build applications and the infrastructure that runs them.',
     'about.more': 'I come from the backend and have moved towards the cloud. I start from the process of the people who will use the software and follow it to production, and beyond. Away from the screen, I play chess.',
@@ -200,6 +199,16 @@
     $('why-move').textContent = UI[lang].why[on];
   }
 
+  /* il blocco della frase occupa sempre lo spazio di quella più lunga: così il riquadro non cambia altezza
+     e la scacchiera resta ferma passando da una sezione all'altra */
+  function reserve() {
+    const p = $('why-move'), note = p.parentElement, now = p.textContent;
+    note.style.minHeight = '';
+    const tallest = Math.max(...UI[lang].why.map(text => { p.textContent = text; return note.offsetHeight; }));
+    p.textContent = now;
+    note.style.minHeight = tallest + 'px';
+  }
+
   /* su telefono la scacchiera grande non c'e': sotto ogni titolo stanno la frase
      e un riquadro 3x3 intorno alla mossa. Per ogni sezione, prima colonna (0 = a)
      e traversa piu' alta del riquadro */
@@ -269,7 +278,12 @@
     caption();
     timer = setTimeout(() => show(n), 650);
   }
-  $('again').addEventListener('click', play);
+  board.addEventListener('click', play);
+  board.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    play();
+  });
 
   /* ----------------------------------------------------------
      4. Lavori e contatti
@@ -350,6 +364,7 @@
     renderContact();
     renderSaid();
     if (on >= 0) caption();
+    reserve();
     if (remember) { try { localStorage.setItem('gn-lang', next); } catch (e) { /* modalità privata */ } }
   }
 
@@ -369,6 +384,42 @@
      6. Sezione attiva e passaggio fra sezioni
      ---------------------------------------------------------- */
   const side = document.querySelector('.side');
+
+  /* la linea accanto alla scacchiera. Ripete il menu, quindi resta fuori da tastiera e lettori di schermo */
+  const rail = document.createElement('div');
+  rail.className = 'rail';
+  rail.setAttribute('aria-hidden', 'true');
+  rail.innerHTML = '<span class="track"></span><span class="fill"></span>' +
+    SEC.map((s, i) => `<a href="#${s.id}" tabindex="-1" style="top:${i * 100 / (SEC.length - 1)}%">${svg(s.p)}</a>`).join('');
+  side.prepend(rail);
+  const track = rail.querySelector('.track'), fill = rail.querySelector('.fill');
+  const stops = [...rail.querySelectorAll('a')];
+
+  /* ogni tappa si accende quando la sua sezione arriva sotto il menu */
+  function advance(boxes) {
+    const line = rail.getBoundingClientRect();
+    if (!line.height) return;
+    const bar = document.querySelector('.top').offsetHeight;
+    const max = root.scrollHeight - innerHeight;
+    const at = boxes.map(r => Math.min(max, Math.max(0, scrollY + r.top - bar)));
+    let i = 0;
+    at.forEach((y, j) => { if (scrollY >= y - 2) i = j; });
+    const next = at[i + 1];
+    const part = next > at[i] ? Math.max(0, (scrollY - at[i]) / (next - at[i])) : 0;
+    fill.style.setProperty('--p', (i + part) / (SEC.length - 1) * 100 + '%');
+    /* chiaro o scuro in base a ciò che ha dietro */
+    track.style.background = `linear-gradient(${boxes.map((r, k) => {
+      const ink = inkOn(colorOf(boxes, k, r.top));
+      return `${ink} ${r.top - line.top}px ${r.bottom - line.top}px`;
+    })})`;
+    stops.forEach((a, j) => {
+      const r = a.getBoundingClientRect();
+      const c = colorAt(boxes, r.top + r.height / 2);
+      a.style.setProperty('--face', css(c));
+      a.style.setProperty('--ink', inkOn(c));
+      a.classList.toggle('done', j <= i);
+    });
+  }
 
   function select(i) {
     if (i === on) return;
@@ -394,24 +445,49 @@
   const rgb = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16));
   const mix = (a, b, t) => a.map((v, k) => v + (b[k] - v) * Math.min(1, Math.max(0, t)));
 
-  /* y = punto di contatto */
-  function paint(el, y) {
-    const boxes = SEC.map(s => $(s.id).getBoundingClientRect());
-    const i = boxes.reduce((last, r, k) => r.top <= y ? k : last, 0);
+  const lightness = c => c[0] * .299 + c[1] * .587 + c[2] * .114;
+  const inkOn = c => lightness(c) > 140 ? '#0b1634' : '#f5eee5';
+  const css = c => `rgb(${c.map(Math.round)})`;
+  const measure = () => SEC.map(s => $(s.id).getBoundingClientRect());
+
+  /* colore della sezione i all'altezza y */
+  function colorOf(boxes, i, y) {
     const [from, to] = TONE[SEC[i].id].map(rgb);
-    const c = mix(from, to, (y - boxes[i].top) / boxes[i].height);
-    const light = c[0] * .299 + c[1] * .587 + c[2] * .114 > 140;
-    el.style.setProperty('--tint', `rgb(${c.map(Math.round)})`);
-    el.style.setProperty('--ink', light ? '#0b1634' : '#f5eee5');
+    return mix(from, to, (y - boxes[i].top) / boxes[i].height);
+  }
+  const colorAt = (boxes, y) => colorOf(boxes, boxes.reduce((last, r, k) => r.top <= y ? k : last, 0), y);
+
+  /* il riquadro segue le sezioni che ha dietro, confine compreso */
+  /* sempre più chiaro di ciò che ha dietro: quasi un foglio sulle sezioni chiare, un velo sul blu */
+  const face = c => css(mix(c, rgb('#ffffff'), lightness(c) > 140 ? .75 : .1));
+  function band(boxes, y0, y1) {
+    const stops = [];
+    boxes.forEach((r, i) => {
+      const a = Math.max(y0, r.top), b = Math.min(y1, r.bottom);
+      if (b > a) stops.push(`${face(colorOf(boxes, i, a))} ${a - y0}px`, `${face(colorOf(boxes, i, b))} ${b - y0}px`);
+    });
+    return stops.length ? `linear-gradient(${stops})` : face(colorAt(boxes, y0));
   }
 
   function tint() {
+    const boxes = measure();
+    const link = links[on];
     const bar = $('nav').getBoundingClientRect();
-    const note = side.querySelector('.note');
-    const box = note.getBoundingClientRect();
     /* il colore sta sulla singola voce: quella che si sta spegnendo tiene il suo */
-    paint(links[on], innerWidth > 900 ? bar.bottom + 1 : bar.top - 1);
-    if (box.height) paint(note, box.top + box.height / 2);
+    const c = colorAt(boxes, innerWidth > 900 ? bar.bottom + 1 : bar.top - 1);
+    link.style.setProperty('--tint', css(c));
+    link.style.setProperty('--ink', inkOn(c));
+    advance(boxes);
+
+    const tab = side.querySelector('.tabbox');
+    const box = tab.getBoundingClientRect();
+    if (!box.height) return;
+    tab.style.setProperty('--face', band(boxes, box.top, box.bottom));
+    /* ogni scritta sceglie chiaro o scuro in base a ciò che ha sotto */
+    tab.querySelectorAll('.note, .credit').forEach(e => {
+      const r = e.getBoundingClientRect();
+      e.style.setProperty('--ink', inkOn(colorAt(boxes, r.top + r.height / 2)));
+    });
   }
 
   document.addEventListener('click', e => {
@@ -439,7 +515,11 @@
   });
 
   addEventListener('scroll', spy, { passive: true });
+  addEventListener('resize', reserve);
+  if (document.fonts) document.fonts.ready.then(reserve);
   addEventListener('resize', spy);
+  addEventListener('load', spy);
+  if (window.ResizeObserver) new ResizeObserver(() => on >= 0 && tint()).observe(side.querySelector('.tabbox'));
 
   applyLang(initialLang(), false);
   $('year').textContent = new Date().getFullYear();

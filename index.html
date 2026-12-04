@@ -28,8 +28,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,200&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=20">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,200;1,9..144,300&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=31">
 <script>document.documentElement.classList.add('js')</script>
 
 <script type="application/ld+json">
@@ -85,13 +85,14 @@
 
 <div class="layout">
   <aside class="side">
-    <div class="board" id="board" role="img" aria-label="Scacchiera che accompagna la pagina" data-i18n="a11y.board" data-i18n-attr="aria-label"></div>
-    <div class="note">
-      <p id="why-move" aria-live="polite"></p>
-      <output id="move"></output>
-      <button type="button" class="again" id="again" data-i18n="chess.again">Rivedi la mossa</button>
+    <div class="tabbox">
+      <div class="board" id="board" role="button" tabindex="0" aria-label="Rivedi la mossa sulla scacchiera" data-i18n="a11y.board" data-i18n-attr="aria-label"></div>
+      <div class="note">
+        <p id="why-move" aria-live="polite"></p>
+        <output id="move"></output>
+      </div>
+      <p class="credit" data-i18n="chess.credit">Morphy contro Brunswick e Isouard, Parigi 1858</p>
     </div>
-    <p class="credit" data-i18n="chess.credit">Morphy contro Brunswick e Isouard, Parigi 1858</p>
   </aside>
 
   <main id="main" tabindex="-1">
@@ -200,6 +201,6 @@
   </main>
 </div>
 
-<script src="/assets/js/main.js?v=15" defer></script>
+<script src="/assets/js/main.js?v=26" defer></script>
 </body>
 </html>
