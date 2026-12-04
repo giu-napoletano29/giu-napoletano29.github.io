@@ -153,7 +153,7 @@ footer{font-size:14px;opacity:.7}
   #lavori,#contatti{padding-top:32px;padding-bottom:32px;gap:18px}
   #lavori h2{font-size:clamp(38px,7vh,76px)}
   #lavori .intro{margin:0;max-width:48em;font-size:18px}
-  #lavori .caption{min-height:3.1em;margin:8px 0;font-size:17px}
+  #lavori .caption{min-height:3.1em;margin:24px 0 12px;font-size:17px}
   #lavori .btn{padding:10px 22px}
   .screen{aspect-ratio:2/1;width:min(100%,max(380px,(100vh - 530px)*2))}
 }
@@ -172,6 +172,29 @@ footer{font-size:14px;opacity:.7}
   .says{gap:12px}.says li{padding:14px 20px;gap:8px}.says q{font-size:21px}.says li:first-child q{font-size:28px}.says p{font-size:14.5px}
 }
 @media(min-width:901px) and (max-width:1200px){.about{grid-template-columns:1fr}.photo{max-width:300px}}
+
+/* schermi larghi: il contenuto si dispone in due colonne invece di lasciare vuoto a destra */
+@media(min-width:1201px){
+  #chi-sono{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,32%);align-content:center;column-gap:clamp(40px,5vw,110px);row-gap:32px}
+  #chi-sono .about{display:contents}
+  #chi-sono h1{grid-area:1/1}
+  .about>div:first-child{grid-area:2/1;max-width:780px}
+  .photo{grid-area:1/2/3/3;max-width:min(420px,52vh);align-self:center;justify-self:end}
+
+  #lavori{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);grid-template-rows:auto auto auto;align-content:center;column-gap:clamp(32px,3.5vw,72px);row-gap:22px}
+  #lavori>h2{grid-area:1/1;align-self:end}
+  #lavori>.intro{grid-area:2/1}
+  #lavori>.btn{grid-area:3/1;justify-self:start;align-self:start}
+  #lavori>div{grid-area:1/2/4/3;align-self:center}
+  #lavori .screen{width:min(100%,(100vh - 330px)*2)}
+
+  #contatti{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:center;column-gap:clamp(40px,5vw,100px);row-gap:24px}
+  #contatti>h2,#contatti>footer{grid-column:1/-1}
+  #contatti>.why{grid-area:2/1}
+  #contatti>.letter{grid-area:3/1}
+  #contatti>.mail{grid-area:2/2/4/3;align-self:center;margin-bottom:60px;font-size:clamp(24px,3.1cqi,54px)}
+  #contatti>.mail+.actions{grid-area:3/2;align-self:end;align-content:flex-end}
+}
 @media(max-width:900px){
   body{padding-bottom:76px;font-size:17px}
   .layout{display:block}
