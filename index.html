@@ -4,24 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title data-i18n="meta.title">Giuseppe Napoletano — Software Engineer &amp; Soluzioni Cloud</title>
-<meta name="description" data-i18n="meta.description" content="Software engineer con base nel backend e specializzazione DevOps. Applicazioni web, infrastrutture cloud, integrazioni e software gestionale. Progetti, competenze tecniche e contatti.">
+<title data-i18n="meta.title">Giuseppe Napoletano — Software Engineer &amp; Cloud Engineer</title>
+<meta name="description" data-i18n="meta.description" data-i18n-attr="content" content="Software engineer e cloud engineer a Bari. Applicazioni web, gestionali, integrazioni e architetture cloud, dall'analisi del processo alla produzione.">
 <meta name="author" content="Giuseppe Napoletano">
-<meta name="theme-color" content="#2b3542">
+<meta name="theme-color" content="#0b1634">
 <link rel="canonical" href="https://giuseppenapoletano.dev/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Giuseppe Napoletano">
 <meta property="og:url" content="https://giuseppenapoletano.dev/">
 <meta property="og:locale" content="it_IT">
-<meta property="og:title" data-i18n="meta.ogTitle" content="Giuseppe Napoletano — Software Engineer &amp; Soluzioni Cloud">
-<meta property="og:description" data-i18n="meta.description" content="Software engineer con base nel backend e specializzazione DevOps. Applicazioni web, infrastrutture cloud, integrazioni e software gestionale.">
+<meta property="og:title" data-i18n="meta.title" data-i18n-attr="content" content="Giuseppe Napoletano — Software Engineer &amp; Cloud Engineer">
+<meta property="og:description" data-i18n="meta.description" data-i18n-attr="content" content="Software engineer e cloud engineer a Bari. Applicazioni web, gestionali, integrazioni e architetture cloud.">
 <meta property="og:image" content="https://giuseppenapoletano.dev/images/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" data-i18n="meta.ogTitle" content="Giuseppe Napoletano — Software Engineer &amp; Soluzioni Cloud">
-<meta name="twitter:description" data-i18n="meta.description" content="Software engineer con base nel backend e specializzazione DevOps. Applicazioni web, infrastrutture cloud, integrazioni e software gestionale.">
 <meta name="twitter:image" content="https://giuseppenapoletano.dev/images/og-cover.jpg">
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -30,8 +28,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=2">
+<script>document.documentElement.classList.add('js')</script>
 
 <script type="application/ld+json">
 {
@@ -39,18 +38,15 @@
   "@type": "Person",
   "@id": "https://giuseppenapoletano.dev/#giuseppe",
   "name": "Giuseppe Napoletano",
-  "jobTitle": "Software Engineer & DevOps",
-  "description": "Software engineer con base nel backend e specializzazione DevOps: sistemi distribuiti, pipeline di rilascio e infrastrutture cloud.",
+  "jobTitle": "Software Engineer & Cloud Engineer",
+  "description": "Software engineer e cloud engineer: applicazioni, sistemi distribuiti, pipeline di rilascio e architetture cloud.",
   "url": "https://giuseppenapoletano.dev/",
   "image": "https://giuseppenapoletano.dev/images/me.jpg",
   "email": "mailto:me@giuseppenapoletano.dev",
   "telephone": "+39 328 134 8501",
   "knowsLanguage": ["it", "en", "es"],
   "address": { "@type": "PostalAddress", "addressCountry": "IT" },
-  "alumniOf": {
-    "@type": "CollegeOrUniversity",
-    "name": "Università degli Studi di Bari Aldo Moro"
-  },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Università degli Studi di Bari Aldo Moro" },
   "hasCredential": {
     "@type": "EducationalOccupationalCredential",
     "credentialCategory": "certificate",
@@ -74,359 +70,137 @@
 
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Salta al contenuto</a>
 
-<!-- ══════════ HEADER ══════════ -->
-<header class="site-header" id="siteHeader">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="Giuseppe Napoletano — home">
-      <span class="brand-mark" aria-hidden="true">GN</span>
-      <span class="brand-text">
-        <span class="brand-name">Giuseppe Napoletano</span>
-        <span class="brand-role" data-i18n="brand.role">Software Engineer &amp; Soluzioni Cloud</span>
-      </span>
-    </a>
-
-    <nav class="nav" id="nav" aria-label="Menu principale">
-      <a href="#soluzioni" data-i18n="nav.solutions">Soluzioni</a>
-      <a href="#progetti" data-i18n="nav.work">Progetti</a>
-      <a href="#chi-sono" data-i18n="nav.about">Chi sono</a>
-      <a href="#competenze" data-i18n="nav.skills">Competenze</a>
-      <a href="#esperienza" data-i18n="nav.experience">Esperienza</a>
-      <a class="nav-cta" href="#contatti" data-i18n="nav.contact">Contatti</a>
-    </nav>
-
-    <div class="header-tools">
-      <div class="lang-switch" role="group" aria-label="Lingua / Language">
-        <button type="button" data-lang="it" class="is-active" aria-pressed="true">IT</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      </div>
-      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" data-i18n="a11y.menu" data-i18n-attr="aria-label" aria-label="Apri il menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+<header class="top">
+  <nav class="nav" id="nav" aria-label="Menu principale" data-i18n="a11y.nav" data-i18n-attr="aria-label">
+    <a href="#chi-sono" data-piece="K"><span data-i18n="nav.about">Chi sono</span></a>
+    <a href="#lavori" data-piece="Q"><span data-i18n="nav.work">Lavori</span></a>
+    <a href="#servizi" data-piece="N"><span data-i18n="nav.services">Servizi</span></a>
+    <a href="#esperienza" data-piece="B"><span data-i18n="nav.experience">Esperienza</span></a>
+    <a href="#contatti" data-piece="R"><span data-i18n="nav.contact">Contatti</span></a>
+  </nav>
+  <div class="lang-switch" role="group" aria-label="Lingua / Language">
+    <button type="button" data-lang="it" aria-pressed="true">IT</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
   </div>
 </header>
 
-<main id="main">
-
-<!-- ══════════ HERO ══════════ -->
-<section class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow" data-i18n="hero.eyebrow">Software Engineer &amp; Soluzioni Cloud</p>
-      <h1 data-i18n="hero.title">Progetto e sviluppo software</h1>
-      <p class="lead" data-i18n="hero.lead">Mi occupo di software: applicazioni web, infrastrutture cloud e gestionali su misura, seguiti dall'analisi del processo fino al server che li tiene in esercizio. Lavoro sia su progetti nuovi sia su applicativi esistenti da estendere o consolidare.</p>
-
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#progetti" data-i18n="hero.ctaPrimary">Vedi i progetti</a>
-        <a class="btn btn-ghost" href="#contatti" data-i18n="hero.ctaSecondary">Contattami</a>
-      </div>
+<div class="layout">
+  <aside class="side">
+    <canvas id="dots" aria-hidden="true"></canvas>
+    <div class="board" id="board" role="img" aria-label="Scacchiera che accompagna la pagina" data-i18n="a11y.board" data-i18n-attr="aria-label"></div>
+    <div class="note">
+      <p id="why-move" aria-live="polite"></p>
+      <output id="move"></output>
+      <button type="button" class="again" id="again" data-i18n="chess.again">Rivedi la mossa</button>
     </div>
+    <p class="credit" data-i18n="chess.credit">Morphy contro Brunswick e Isouard, Parigi 1858</p>
+  </aside>
 
-    <!-- Il biglietto da visita, in versione digitale -->
-    <div class="hero-visual" aria-hidden="true">
-      <div class="bizcard bizcard-back">
-        <ul>
-          <li data-i18n="card.s1">Applicazioni web e software su misura</li>
-          <li data-i18n="card.s2">Infrastruttura e hosting in cloud</li>
-          <li data-i18n="card.s3">Gestionale per ordini, turni e magazzino</li>
-          <li data-i18n="card.s4">Sistemi di prenotazione</li>
-        </ul>
-      </div>
-      <div class="bizcard bizcard-front">
+  <main id="main" tabindex="-1">
+    <section id="chi-sono" tabindex="-1">
+      <h1>Giuseppe<br>Napoletano</h1>
+      <div class="about">
         <div>
-          <p class="bc-name">Giuseppe Napoletano</p>
-          <p class="bc-role" data-i18n="brand.role">Software Engineer &amp; Soluzioni Cloud</p>
+          <p data-i18n="about.lead">Software engineer e cloud engineer. Costruisco applicazioni e l'infrastruttura che le fa girare.</p>
+          <p data-i18n="about.more">Vengo dal backend e mi sono spostato verso il cloud. Parto dal processo di chi userà il software e lo seguo fino in produzione, e anche dopo. Lontano dallo schermo gioco a scacchi.</p>
+          <div class="actions">
+            <a class="btn main" href="#contatti" data-i18n="about.write">Scrivimi</a>
+            <a class="btn" href="#lavori" data-i18n="about.see">Guarda un lavoro</a>
+          </div>
         </div>
-        <div class="bc-contact">
-          <span>giuseppenapoletano.dev</span>
-          <span>me@giuseppenapoletano.dev</span>
-          <span>+39 328 134 8501</span>
+        <div class="photo"><img src="/images/me.jpg" width="400" height="400" alt="Giuseppe Napoletano"></div>
+      </div>
+    </section>
+
+    <section id="lavori" tabindex="-1">
+      <h2><span>OAD Fitness</span></h2>
+      <p class="intro" data-i18n="work.intro">Un centro fitness e di atletica leggera aveva bisogno di un solo posto per presentarsi, seguire gli iscritti e gestire l'attività quotidiana. Ho realizzato la piattaforma.</p>
+      <div>
+        <div class="screen">
+          <img id="shot" src="/images/projects/oadfitness.jpg" width="1280" height="637" alt="Area riservata agli iscritti di OAD Fitness">
+          <div class="panel" id="panel" hidden></div>
         </div>
+        <p class="caption" id="cap" aria-live="polite">Ho sviluppato l'area riservata: prossimo allenamento, scadenze, avanzamento, assenze e recuperi.</p>
+        <p class="mine" data-i18n="work.mine">Cosa ho fatto io</p>
+        <div class="tabs" id="tabs" role="group"></div>
       </div>
-    </div>
-  </div>
-</section>
+      <a class="btn" href="https://oadfitness.it" target="_blank" rel="noopener" data-i18n="work.visit">Visita oadfitness.it ↗</a>
+    </section>
 
-<!-- ══════════ SOLUZIONI (lato cliente) ══════════ -->
-<section class="section" id="soluzioni">
-  <div class="wrap">
-    <header class="section-head">
-      <p class="kicker" data-i18n="sol.kicker">Soluzioni</p>
-      <h2 data-i18n="sol.title">Cosa realizzo</h2>
-    </header>
-
-    <div class="cards">
-      <article class="card">
-        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5Z"/><path d="M3 8.5h18"/><path d="M7 12.5h6M7 15.5h9"/></svg></span>
-        <h3 data-i18n="sol.1.t">Applicazioni web su misura</h3>
-        <p data-i18n="sol.1.d">Portali, aree riservate e strumenti interni costruiti sul processo di chi li userà, quando le soluzioni preconfezionate non lo descrivono con sufficiente precisione.</p>
-      </article>
-
-      <article class="card">
-        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-7.95 5.5 5.5 0 0 1 10.7-1.6A3.75 3.75 0 0 1 17.5 18Z"/><path d="M12 12v5M9.8 14.2 12 12l2.2 2.2"/></svg></span>
-        <h3 data-i18n="sol.2.t">Infrastruttura e cloud</h3>
-        <p data-i18n="sol.2.d">Configurazione e conduzione di server, domini, certificati, backup e monitoraggio: la parte che tiene un progetto stabile nel tempo.</p>
-      </article>
-
-      <article class="card">
-        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 7 5 12l4.5 5M14.5 7 19 12l-4.5 5"/></svg></span>
-        <h3 data-i18n="sol.3.t">Integrazioni e API</h3>
-        <p data-i18n="sol.3.d">Dialogo fra sistemi già in uso — gestionali, pagamenti, fatturazione elettronica, CRM, e-commerce — perché lo stesso dato non debba essere inserito due volte.</p>
-      </article>
-
-      <article class="card">
-        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9.5 15 1.8 1.8 3.4-3.6"/></svg></span>
-        <h3 data-i18n="sol.4.t">Sistemi di prenotazione</h3>
-        <p data-i18n="sol.4.d">Gestione di agende, disponibilità e conferme automatiche, con calendari condivisi e accesso riservato agli utenti finali.</p>
-      </article>
-
-      <article class="card">
-        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span>
-        <h3 data-i18n="sol.5.t">Gestionali operativi</h3>
-        <p data-i18n="sol.5.d">Ordini, turni del personale e movimenti di magazzino raccolti in un unico applicativo, con dati coerenti fra i reparti che li utilizzano.</p>
-      </article>
-
-      <article class="card">
-        <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.2 3 7.9 7.5 9 4.5-1.1 7.5-4.8 7.5-9V6Z"/><path d="m9 12 2 2 4-4.2"/></svg></span>
-        <h3 data-i18n="sol.6.t">Manutenzione ed evoluzione</h3>
-        <p data-i18n="sol.6.d">Interventi su software esistente: aggiornamenti, correzioni, ottimizzazione delle prestazioni e messa in sicurezza, anche su codice scritto da altri.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ PROGETTI ══════════ -->
-<section class="section section-alt" id="progetti">
-  <div class="wrap">
-    <header class="section-head">
-      <p class="kicker" data-i18n="work.kicker">Portfolio</p>
-      <h2 data-i18n="work.title">Progetti realizzati</h2>
-      <p class="section-sub" data-i18n="work.sub">Una selezione del lavoro svolto, con il dettaglio di ciò che è stato progettato e sviluppato.</p>
-    </header>
-
-    <article class="project">
-      <a class="project-shot" href="https://oadfitness.it" target="_blank" rel="noopener" aria-label="Apri oadfitness.it">
-        <img src="/images/projects/oadfitness.jpg" width="1280" height="637" loading="lazy" decoding="async" alt="Cruscotto dell'area riservata: prossimo allenamento, stato dell'abbonamento e progressi settimanali">
-      </a>
-      <div class="project-body">
-        <p class="project-tag" data-i18n="work.oad.tag">Piattaforma gestionale per centro sportivo</p>
-        <h3>OAD Fitness</h3>
-        <p data-i18n="work.oad.d1">Piattaforma sviluppata per un centro fitness e di atletica leggera. Riunisce in un unico applicativo la presentazione pubblica della struttura, l'area riservata agli iscritti e le funzioni operative con cui la direzione segue l'attività quotidiana.</p>
-
-        <ul class="facets">
-          <li>
-            <strong data-i18n="work.oad.f1t">Area riservata agli iscritti</strong>
-            <span data-i18n="work.oad.f1d">Prossimo allenamento, stato dell'abbonamento e delle scadenze, avanzamento settimanale, comunicazione delle assenze e prenotazione dei recuperi.</span>
-          </li>
-          <li>
-            <strong data-i18n="work.oad.f2t">Strumenti per la direzione</strong>
-            <span data-i18n="work.oad.f2d">Gestione degli iscritti, dei turni e delle sale, con il quadro aggiornato dell'attività.</span>
-          </li>
-          <li>
-            <strong data-i18n="work.oad.f3t">Interfaccia pubblica</strong>
-            <span data-i18n="work.oad.f3d">Servizi, staff tecnico, sede e orari di apertura calcolati dinamicamente.</span>
-          </li>
-        </ul>
-
-        <p class="project-role"><span data-i18n="work.oad.roleLabel">Ruolo</span> <span data-i18n="work.oad.role">progettazione, sviluppo, rilascio e conduzione dell'infrastruttura</span></p>
-
-        <ul class="chips">
-          <li data-i18n="work.oad.c1">Web app</li>
-          <li data-i18n="work.oad.c2">Area riservata</li>
-          <li data-i18n="work.oad.c3">Gestione utenti</li>
-          <li data-i18n="work.oad.c4">Infrastruttura cloud</li>
-        </ul>
-
-        <a class="link-arrow" href="https://oadfitness.it" target="_blank" rel="noopener">
-          <span data-i18n="work.oad.link">Apri il progetto</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-    </article>
-
-    <ul class="gallery">
-      <li>
-        <img src="/images/projects/oadfitness-home.jpg" width="1000" height="500" loading="lazy" decoding="async" alt="Pagina pubblica di apertura">
-        <span data-i18n="work.oad.g1">Interfaccia pubblica</span>
-      </li>
-      <li>
-        <img src="/images/projects/oadfitness-servizi.jpg" width="1000" height="500" loading="lazy" decoding="async" alt="Sezione pubblica con l'elenco dei servizi">
-        <span data-i18n="work.oad.g2">Presentazione dei servizi</span>
-      </li>
-      <li>
-        <img src="/images/projects/oadfitness-team.jpg" width="1000" height="500" loading="lazy" decoding="async" alt="Schede dello staff tecnico">
-        <span data-i18n="work.oad.g3">Schede dello staff tecnico</span>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<!-- ══════════ CHI SONO ══════════ -->
-<section class="section section-dark" id="chi-sono">
-  <div class="wrap about-grid">
-    <div class="about-photo">
-      <img src="/images/me.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Giuseppe Napoletano">
-      <ul class="flags" data-i18n="about.langs" data-i18n-attr="aria-label" aria-label="Lingue parlate">
-        <li>IT</li><li>EN</li><li>ES</li>
+    <section id="servizi" tabindex="-1">
+      <h2><span data-i18n="sol.title">Ti suona familiare?</span></h2>
+      <ul class="says">
+        <li><q data-i18n="sol.1.q">Nessun software pronto lavora come lavoriamo noi.</q><p><b data-i18n="sol.1.t">Applicazioni web</b><span data-i18n="sol.1.d">Progetto e sviluppo portali e aree riservate sul vostro processo.</span></p></li>
+        <li><q data-i18n="sol.2.q">Ordini, turni e magazzino stanno in tre fogli diversi.</q><p><b data-i18n="sol.2.t">Gestionali</b><span data-i18n="sol.2.d">Li porto in un unico applicativo, con dati coerenti fra i reparti.</span></p></li>
+        <li><q data-i18n="sol.3.q">Passiamo la giornata al telefono per fissare appuntamenti.</q><p><b data-i18n="sol.3.t">Prenotazioni</b><span data-i18n="sol.3.d">Agende, disponibilità e conferme automatiche.</span></p></li>
+        <li><q data-i18n="sol.4.q">Ricopio gli stessi dati da un programma all'altro.</q><p><b data-i18n="sol.4.t">Integrazioni e API</b><span data-i18n="sol.4.d">Faccio dialogare pagamenti, fatturazione, CRM ed e-commerce.</span></p></li>
+        <li><q data-i18n="sol.5.q">Ogni rilascio si fa a mano e si incrociano le dita.</q><p><b data-i18n="sol.5.t">Cloud e DevOps</b><span data-i18n="sol.5.d">Pipeline di rilascio e ambienti che si ricreano da codice.</span></p></li>
       </ul>
-    </div>
-    <div class="about-copy">
-      <p class="kicker" data-i18n="about.kicker">Chi sono</p>
-      <h2 data-i18n="about.title">Giuseppe Napoletano</h2>
-      <p data-i18n="about.p1">Software engineer con base nel backend e specializzazione DevOps. Seguo il progetto dall'analisi alla messa in produzione, e poi negli anni successivi: continuità del servizio, evoluzione e manutenzione.</p>
-      <p data-i18n="about.p2">Tengo viva la passione sperimentando con il mio homelab, che considero un campo di prova senza fine per imparare mettendo le mani in pasta. Mi muovo con la stessa naturalezza su Windows e su Linux. Parlo italiano, inglese e spagnolo e, quando mi allontano dallo schermo, torno alle origini: gioco a scacchi.</p>
-      <div class="about-links">
-        <a href="https://github.com/giu-napoletano29" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/giuseppe-napoletano/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-          LinkedIn
-        </a>
+    </section>
+
+    <section id="esperienza" tabindex="-1">
+      <h2><span data-i18n="exp.title">Esperienza</span></h2>
+      <div class="xp">
+        <div class="path">
+          <ol class="line">
+            <li><time datetime="2021-12">2021</time>
+              <div class="card work">
+                <div class="logos"><img src="/images/edilportale.jpg" width="192" height="192" alt="Edilportale"><img src="/images/archiproducts.png" width="152" height="152" alt="Archiproducts"></div>
+                <div><h3>Software Engineer &amp; DevOps</h3><p data-i18n="exp.job">Edilportale.com (Mondadori Digital), Bari. Da dicembre 2021 lavoro su Archiproducts.com: servizi backend, API e rilasci.</p></div>
+              </div>
+            </li>
+            <li><time datetime="2022">2022</time>
+              <div class="card degree">
+                <div><h3 data-i18n="edu.title">Laurea in Informatica</h3><p data-i18n="edu.note">Università di Bari Aldo Moro, con un periodo di studio in Spagna.</p></div>
+                <svg viewBox="0 0 210 90" role="img" aria-label="Bari – Ciudad Real"><path d="M180 58Q105 -12 30 58" fill="none" stroke="#a98d57" stroke-width="2" stroke-dasharray="5 5"/><circle cx="180" cy="58" r="5" fill="#e76c28"/><circle cx="30" cy="58" r="5" fill="#e76c28"/><g fill="#2a2318" text-anchor="middle"><text x="180" y="80">Bari</text><text x="40" y="80">Ciudad Real</text></g></svg>
+              </div>
+            </li>
+            <li><time datetime="2024">2024</time>
+              <div class="card cert">
+                <div class="seal" aria-hidden="true"><span><b>AWS</b><br>2024</span></div>
+                <div><h3>AWS Certified Cloud Practitioner</h3><p data-i18n="cert.note">Certificazione di Amazon Web Services.</p></div>
+              </div>
+            </li>
+          </ol>
+          <ul class="talk" aria-label="Lingue parlate" data-i18n="a11y.langs" data-i18n-attr="aria-label">
+            <li><b lang="it">Ciao</b><span data-i18n="lang.it">italiano</span></li>
+            <li><b lang="en">Hello</b><span data-i18n="lang.en">inglese</span></li>
+            <li><b lang="es">Hola</b><span data-i18n="lang.es">spagnolo</span></li>
+          </ul>
+        </div>
+        <div class="tech">
+          <h3 data-i18n="tech.title">Su cosa lavoro ogni giorno</h3>
+          <p class="tlead" data-i18n="tech.lead">Soprattutto sistemi distribuiti, pipeline di rilascio e ambienti cloud. È la parte del mestiere che mi diverte di più.</p>
+          <div><h4 data-i18n="tech.1.t">Applicazione</h4><p data-i18n="tech.1.d">Nel quotidiano lavoro con C# e Java, ma non mi lego a uno strumento: provo volentieri ambienti nuovi e scelgo il più adatto al contesto.</p><ul><li>C#</li><li>.NET</li><li>Java</li><li>Spring Boot</li><li>REST</li><li data-i18n="tech.micro">Microservizi</li><li>RabbitMQ</li></ul></div>
+          <div><h4 data-i18n="tech.2.t">Dati e accessi</h4><p data-i18n="tech.2.d">Scelgo l'archivio in base a come i dati verranno usati, curando struttura, prestazioni e accessi.</p><ul><li>SQL</li><li>MongoDB</li><li>Redis</li><li>Cognito</li><li>OAuth 2.0</li></ul></div>
+          <div><h4 data-i18n="tech.3.t">Rilasci</h4><p data-i18n="tech.3.d">Porto il codice in produzione in container, con pipeline di build e rilascio.</p><ul><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>CI/CD</li></ul></div>
+          <div><h4>Cloud</h4><p data-i18n="tech.4.d">Costruisco e mantengo architetture dall'inizio alla fine, descritte come codice.</p><ul><li>AWS</li><li>Cloudflare</li><li>Terraform</li><li>CDN</li></ul></div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- ══════════ COMPETENZE TECNICHE (lato recruiter) ══════════ -->
-<section class="section" id="competenze">
-  <div class="wrap">
-    <header class="section-head">
-      <p class="kicker" data-i18n="tech.kicker">Profilo tecnico</p>
-      <h2 data-i18n="tech.title">Competenze tecniche</h2>
-    </header>
-
-    <div class="tech-intro">
-      <p data-i18n="tech.p1">Vengo dal backend e col tempo mi sono spostato verso l'infrastruttura: oggi lavoro soprattutto su sistemi distribuiti, pipeline di rilascio e ambienti cloud. È la parte del mestiere che mi diverte di più.</p>
-      <p data-i18n="tech.p2">Di seguito un breve elenco delle mie competenze.</p>
-    </div>
-
-    <dl class="techspec">
-      <div>
-        <dt data-i18n="tech.1.t">Backend</dt>
-        <dd data-i18n="tech.1.d"><strong>C# e .NET</strong> sono l'ambiente in cui lavoro ogni giorno; con <strong>Java e Spring Boot</strong> ho portato in produzione applicazioni per conto mio. API REST e WebSocket, servizi worker, code di messaggi e microservizi.</dd>
+    <section id="contatti" tabindex="-1">
+      <h2><span data-i18n="contact.title">Fai la tua mossa</span></h2>
+      <div class="why" id="why" role="group" aria-label="Perché mi scrivi" data-i18n="contact.why" data-i18n-attr="aria-label"></div>
+      <div class="letter">
+        <p id="draft" aria-live="polite">Ciao Giuseppe, ho un progetto in mente e vorrei capire se puoi aiutarmi.</p>
+        <div class="actions">
+          <a class="btn main" id="send" href="mailto:me@giuseppenapoletano.dev" data-i18n="contact.send">Apri l'email</a>
+          <a class="btn" id="wa" href="https://wa.me/393281348501" target="_blank" rel="noopener" data-i18n="contact.wa">Invia su WhatsApp</a>
+        </div>
       </div>
-      <div>
-        <dt data-i18n="tech.2.t">Cloud e infrastruttura</dt>
-        <dd data-i18n="tech.2.d">Architetture su <strong>AWS</strong> costruite e mantenute end-to-end — calcolo, storage, database gestiti, DNS e distribuzione dei contenuti — con Cloudflare davanti dove serve.</dd>
+      <a class="mail" href="mailto:me@giuseppenapoletano.dev">me@giuseppenapoletano.dev</a>
+      <div class="actions">
+        <button type="button" class="btn" id="copy">Copia l'email</button>
+        <a class="btn" href="tel:+393281348501">+39 328 134 8501</a>
+        <a class="btn" href="https://www.linkedin.com/in/giuseppe-napoletano/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/giu-napoletano29" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <div>
-        <dt data-i18n="tech.3.t">Container e rilasci</dt>
-        <dd data-i18n="tech.3.d"><strong>Docker e Kubernetes</strong>, con Helm per i rilasci. Pipeline CI/CD e infrastruttura descritta in <strong>Terraform</strong>, così gli ambienti si ricreano senza interventi manuali.</dd>
-      </div>
-      <div>
-        <dt data-i18n="tech.4.t">Dati e accessi</dt>
-        <dd data-i18n="tech.4.d">Database relazionali e progettazione dello schema, caching, autenticazione e autorizzazione secondo lo standard <strong>OAuth 2.0</strong>.</dd>
-      </div>
-    </dl>
-
-    <p class="techspec-foot" data-i18n="tech.foot">Percorso completo su <a href="https://www.linkedin.com/in/giuseppe-napoletano/" target="_blank" rel="noopener">LinkedIn</a>, codice pubblico su <a href="https://github.com/giu-napoletano29" target="_blank" rel="noopener">GitHub</a>.</p>
-  </div>
-</section>
-
-<!-- ══════════ ESPERIENZA ══════════ -->
-<section class="section section-alt" id="esperienza">
-  <div class="wrap">
-    <header class="section-head">
-      <p class="kicker" data-i18n="exp.kicker">Esperienza</p>
-      <h2 data-i18n="exp.title">Percorso professionale</h2>
-    </header>
-
-    <article class="exp">
-      <div class="exp-logos">
-        <img src="/images/edilportale.jpg" width="192" height="192" loading="lazy" decoding="async" alt="Edilportale">
-        <img src="/images/archiproducts.png" width="152" height="152" loading="lazy" decoding="async" alt="Archiproducts">
-      </div>
-      <div class="exp-body">
-        <p class="exp-meta"><span data-i18n="exp.1.period">Dicembre 2021 — oggi</span> · <span data-i18n="exp.1.place">Edilportale.com (Mondadori Digital) — Bari</span></p>
-        <h3 data-i18n="exp.1.role">Software Engineer &amp; DevOps</h3>
-        <p data-i18n="exp.1.d">Lavoro su Archiproducts.com, portale del settore architettura e design con pubblico internazionale e cataloghi di grandi dimensioni. Mi occupo sia dello sviluppo applicativo sia della catena che porta il codice in produzione.</p>
-        <p data-i18n="exp.1.d2">Sul lato applicativo seguo servizi backend e API, con attenzione alle prestazioni e alla scalabilità di un sistema che regge volumi importanti. Sul lato infrastrutturale mi occupo di pipeline di build e rilascio, ambienti containerizzati e orchestrazione, all'interno di un team di sviluppo.</p>
-      </div>
-    </article>
-
-    <div class="cv-extra">
-      <div>
-        <p class="cv-label" data-i18n="edu.label">Formazione</p>
-        <p class="cv-title" data-i18n="edu.title">Laurea triennale in Informatica</p>
-        <p class="cv-meta" data-i18n="edu.meta">Università degli Studi di Bari Aldo Moro — 2022</p>
-        <p class="cv-note" data-i18n="edu.note">Periodo di studio alla Universidad de Castilla-La Mancha, Ciudad Real (Spagna)</p>
-      </div>
-      <div>
-        <p class="cv-label" data-i18n="cert.label">Certificazioni</p>
-        <p class="cv-title" data-i18n="cert.title">AWS Certified Cloud Practitioner</p>
-        <p class="cv-meta" data-i18n="cert.meta">Amazon Web Services — 2024</p>
-        <p class="cv-note" data-i18n="cert.note">Servizi AWS, modello di responsabilità condivisa e architetture cloud</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ CONTATTI ══════════ -->
-<section class="section contact" id="contatti">
-  <div class="wrap">
-    <div class="contact-head">
-      <p class="kicker" data-i18n="contact.kicker">Contatti</p>
-      <h2 data-i18n="contact.title">Come contattarmi</h2>
-    </div>
-
-    <div class="contact-grid">
-      <a class="contact-card" href="mailto:me@giuseppenapoletano.dev?subject=Richiesta%20dal%20sito">
-        <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2.5 6 9.5 7 9.5-7"/></svg></span>
-        <span class="contact-label">Email</span>
-        <span class="contact-value">me@giuseppenapoletano.dev</span>
-      </a>
-
-      <a class="contact-card" href="https://wa.me/393281348501" target="_blank" rel="noopener">
-        <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 3.5A10.4 10.4 0 0 0 3.6 16.1L2.5 21.5l5.5-1.1a10.4 10.4 0 0 0 12.5-16.9Z"/></svg></span>
-        <span class="contact-label">WhatsApp</span>
-        <span class="contact-value">+39 328 134 8501</span>
-      </a>
-
-      <a class="contact-card" href="tel:+393281348501">
-        <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
-        <span class="contact-label" data-i18n="contact.phone">Telefono</span>
-        <span class="contact-value">+39 328 134 8501</span>
-        <span class="contact-note" data-i18n="contact.phoneNote">Lun–Ven, orari di ufficio</span>
-      </a>
-    </div>
-
-    <p class="contact-foot" data-i18n="contact.foot">Disponibile anche su <a href="https://www.linkedin.com/in/giuseppe-napoletano/" target="_blank" rel="noopener">LinkedIn</a>.</p>
-  </div>
-</section>
-
-</main>
-
-<!-- ══════════ FOOTER ══════════ -->
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <div>
-      <p class="footer-name">Giuseppe Napoletano</p>
-      <p class="footer-role" data-i18n="brand.role">Software Engineer &amp; Soluzioni Cloud</p>
-    </div>
-    <nav class="footer-nav" aria-label="Link">
-      <a href="#soluzioni" data-i18n="nav.solutions">Soluzioni</a>
-      <a href="#progetti" data-i18n="nav.work">Progetti</a>
-      <a href="#competenze" data-i18n="nav.skills">Competenze</a>
-      <a href="#esperienza" data-i18n="nav.experience">Esperienza</a>
-      <a href="https://github.com/giu-napoletano29" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/giuseppe-napoletano/" target="_blank" rel="noopener">LinkedIn</a>
-    </nav>
-    <div class="footer-meta">
-      <p data-i18n="footer.privacy">Nessun cookie, nessun tracciamento.</p>
-      <p>© <span id="year">2026</span> Giuseppe Napoletano</p>
-    </div>
-  </div>
-</footer>
-
-<!-- Contatti rapidi su mobile -->
-<div class="mobile-bar" id="mobileBar" aria-hidden="true">
-  <a class="mb-item" href="https://wa.me/393281348501" target="_blank" rel="noopener">WhatsApp</a>
-  <a class="mb-item" href="tel:+393281348501" data-i18n="mobile.call">Chiama</a>
-  <a class="mb-item mb-primary" href="mailto:me@giuseppenapoletano.dev" data-i18n="mobile.mail">Email</a>
+      <footer>© <span id="year">2026</span> Giuseppe Napoletano. <span data-i18n="footer.privacy">Nessun cookie, nessun tracciamento.</span></footer>
+    </section>
+  </main>
 </div>
 
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v=2" defer></script>
 </body>
 </html>

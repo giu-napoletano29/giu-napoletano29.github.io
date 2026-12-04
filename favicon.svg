@@ -1,7 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#233a5e"/>
-  <rect x="0" y="0" width="5" height="64" fill="#5776a3"/>
-  <text x="35" y="42" text-anchor="middle"
-        font-family="Manrope, Segoe UI, Helvetica, Arial, sans-serif"
-        font-size="27" font-weight="800" letter-spacing="-1" fill="#efeee9">GN</text>
+  <rect width="64" height="64" rx="12" fill="#0b1634"/>
+  <g transform="translate(8 7.5) scale(.48)" fill="#ebae7f"><path d="M32 72C16 54 18 36 34 34C42 33 48 38 50 42C52 38 58 33 66 34C82 36 84 54 68 72Z M45 4H55V12H64V22H55V36H45V22H36V12H45Z"/><path d="M20 82H80V94H20Z M27 72H73V80H27Z"/></g>
 </svg>

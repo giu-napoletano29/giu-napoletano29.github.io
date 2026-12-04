@@ -9,16 +9,22 @@ Sito statico scritto a mano: nessun build step, nessuna dipendenza, nessun tracc
 Basta fare push su `main` e GitHub Pages pubblica.
 
 ```
-index.html            pagina unica: hero, soluzioni, progetti, chi sono,
-                      competenze tecniche, esperienza, contatti
+index.html            pagina unica: chi sono, lavori, servizi, esperienza, contatti
 404.html              pagina di errore
-assets/css/style.css  design system (palette e font ripresi dal biglietto da visita)
-assets/js/main.js     lingua IT/EN, menu, animazioni, pulizia del vecchio service worker
+assets/css/style.css  stile (palette "crepuscolo", Fraunces + Inter Tight)
+assets/js/main.js     lingua IT/EN, scacchiera, passaggi fra sezioni, contatti
 images/               foto, logo e screenshot dei progetti
 service-worker.js     kill switch del service worker VuePress precedente
 sitemap.xml           sitemap
 CNAME                 dominio personalizzato
 ```
+
+## La scacchiera
+
+La partita e' Morphy contro il duca di Brunswick e il conte Isouard (Parigi, 1858).
+Ogni sezione mostra una sola mossa del proprio pezzo: Re (Chi sono), Donna (Lavori),
+Cavallo (Servizi), Alfiere (Esperienza), Torre (Contatti, matto).
+La semimossa di ogni sezione e' in `SEC`, le frasi in `UI.it.why` / `UI.en.why`.
 
 ## Bilingue
 
@@ -31,20 +37,17 @@ Per aggiungere un testo tradotto:
 1. nell'HTML: `<p data-i18n="sezione.chiave">Testo italiano</p>`
 2. in `main.js`: `'sezione.chiave': 'English text',`
 
+I testi generati dallo script (schede di Lavori, messaggi dei Contatti, frasi della
+scacchiera) stanno nell'oggetto `UI`, in italiano e inglese.
+
 La lingua si sceglie con i pulsanti IT/EN, si può forzare con `?lang=en` e viene ricordata
 nel `localStorage`.
 
-## Aggiungere un progetto al portfolio
+## Lavori
 
-1. Metti lo screenshot principale in `images/projects/` (JPEG 1280x637) e le immagini
-   di dettaglio a 1000x500. Tutte le immagini della galleria hanno rapporto 2:1: se ne usi
-   una con proporzioni diverse verra' ritagliata.
-2. Duplica in `index.html` il blocco `<article class="project">` (scheda del progetto)
-   e, se servono, le voci `<li>` dentro `<ul class="gallery">`.
-3. Aggiungi le chiavi `data-i18n` nuove al dizionario `EN` in `assets/js/main.js`.
-
-Le descrizioni dei progetti sono scritte in terza persona ("Piattaforma di gestione per..."),
-non in prima: la parte in prima persona sta nelle sezioni Servizi, Come lavoro e Chi sono.
+Le quattro schede di OAD Fitness sono in `UI.it.work` e `UI.en.work` (`main.js`).
+Ogni sezione e' pensata per stare in una schermata su desktop: dopo aver aggiunto
+contenuti, controllare a 1366x768.
 
 ## Anteprima in locale
 
@@ -53,21 +56,10 @@ python -m http.server 8080
 ```
 
 Poi apri <http://localhost:8080>.
-(`.claude/launch.json` fa la stessa cosa sulla porta 8123 dentro Claude Code.)
 
 ## Da aggiornare quando serve
 
-- Numero di telefono e email: compaiono in `index.html` (JSON-LD, contatti, barra mobile).
-- Immagine di anteprima per i social: `images/og-cover.jpg`.
-- `sitemap.xml`: aggiorna `lastmod` a ogni revisione importante dei contenuti.
-- Il sito non parla mai di prezzi, preventivi o tariffe: è una scelta, tienila presente
-  se aggiungi testi nuovi.
-- Il registro dei testi è professionale e descrittivo ("mi occupo di", "il lavoro riguarda"),
-  non promozionale ("faccio questo per te"). Le descrizioni dei progetti restano impersonali.
-- Le sezioni parlano a due pubblici distinti e vanno tenute separate:
-  **Soluzioni** (`#soluzioni`) è rivolta ai clienti e descrive i tipi di progetto;
-  **Competenze tecniche** (`#competenze`) è rivolta ai recruiter ed elenca linguaggi,
-  ambienti e pratiche. Non mescolare i due registri.
-- L'elenco in `.techspec` e le schede in `#esperienza` sono allineati al curriculum
-  (`Giuseppe Napoletano 2026 - DevOps.pdf`): quando aggiorni il CV, aggiorna anche questi.
-- Il sito non ha una sezione FAQ: le domande si convogliano sui contatti.
+- Telefono ed email: `index.html` (JSON-LD e contatti) e `main.js`.
+- Immagine di anteprima per i social: `images/og-cover.jpg` (1200x630).
+- `sitemap.xml`: aggiorna `lastmod` a ogni revisione importante.
+- Il sito non parla di prezzi, preventivi o tariffe.
