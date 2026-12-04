@@ -92,13 +92,13 @@
         ['Area iscritti', 'oadfitness-area', "Nell'area riservata ogni iscritto trova il prossimo allenamento, le scadenze, i progressi, le assenze e i recuperi."],
         ['Gestione interna', ['Iscritti', 'Turni', 'Sale'], "Ho costruito gli strumenti con cui la direzione segue l'attività di ogni giorno."],
         ['Sito pubblico', 'oadfitness-orari', 'Ho realizzato le pagine pubbliche, con gli orari di apertura calcolati dinamicamente.'],
-        ['Rilascio e cloud', ['Progettazione', 'Sviluppo', 'Rilascio', 'Infrastruttura'], "Ho seguito tutto il percorso, e gestisco l'infrastruttura su cui gira."]
+        ['Rilascio e cloud', ['Progettazione', 'Sviluppo', 'Infrastruttura', 'Rilascio'], "Ho seguito tutto il percorso, e gestisco l'infrastruttura su cui gira."]
       ],
       contact: [
         ['Ho un progetto', 'Un progetto da realizzare', 'Ciao Giuseppe, ho un progetto in mente e vorrei capire se puoi aiutarmi.'],
         ['Cerco una persona per il team', "Un'opportunità di lavoro", 'Ciao Giuseppe, ho visto il tuo profilo e vorrei parlarti di una posizione.']
       ],
-      copy: "Copia l'email", copied: 'Email copiata', failed: 'Copia non riuscita'
+      boss: 'Direzione', copy: "Copia l'email", copied: 'Email copiata', failed: 'Copia non riuscita'
     },
     en: {
       why: [
@@ -113,13 +113,13 @@
         ['Members area', 'oadfitness-area', 'In the members area people find their next session, expiry dates, progress, absences and make-up sessions.'],
         ['Management tools', ['Members', 'Shifts', 'Rooms'], 'I built the tools the management uses to follow daily activity.'],
         ['Public website', 'oadfitness-orari', 'I made the public pages, with opening hours calculated dynamically.'],
-        ['Release and cloud', ['Design', 'Development', 'Release', 'Infrastructure'], 'I followed the whole journey, and I run the infrastructure it lives on.']
+        ['Release and cloud', ['Design', 'Development', 'Infrastructure', 'Release'], 'I followed the whole journey, and I run the infrastructure it lives on.']
       ],
       contact: [
         ['I have a project', 'A project to build', 'Hi Giuseppe, I have a project in mind and would like to know if you can help.'],
         ['I am hiring', 'A job opportunity', 'Hi Giuseppe, I saw your profile and would like to talk to you about a position.']
       ],
-      copy: 'Copy email', copied: 'Email copied', failed: 'Could not copy'
+      boss: 'Management', copy: 'Copy email', copied: 'Email copied', failed: 'Could not copy'
     }
   };
 
@@ -299,7 +299,12 @@
       $('shot').hidden = !image;
       $('panel').hidden = image;
       if (image) { $('shot').src = `/images/projects/${view}.jpg`; $('shot').alt = `OAD Fitness: ${label}`; }
-      else $('panel').innerHTML = view.map(v => `<span>${v}</span>`).join('');
+      else {
+        /* tre voci: la direzione e cio' che segue. quattro: un percorso */
+        const hub = view.length === 3;
+        $('panel').className = hub ? 'panel hub' : 'panel path-line';
+        $('panel').innerHTML = (hub ? `<b>${UI[lang].boss}</b>` : '') + view.map(v => `<span>${v}</span>`).join('');
+      }
       $('cap').textContent = text;
     });
   }
