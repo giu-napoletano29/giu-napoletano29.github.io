@@ -166,9 +166,9 @@ footer{font-size:14px;opacity:.7}
   #lavori,#contatti{padding-top:32px;padding-bottom:32px;gap:18px}
   #lavori h2{font-size:clamp(38px,7vh,76px)}
   #lavori .intro{margin:0;max-width:48em;font-size:18px}
-  #lavori .caption{min-height:3.1em;margin:24px 0 12px;font-size:17px}
+  #lavori .caption{min-height:3.1em;margin:28px 0 24px;font-size:17px}
   #lavori .btn{padding:10px 22px}
-  .screen{aspect-ratio:2/1;width:min(100%,max(380px,(100vh - 530px)*2))}
+  .screen{aspect-ratio:2/1;width:min(100%,max(380px,(100vh - 550px)*2))}
 }
 @media(min-width:901px) and (max-width:1200px){.xp{grid-template-columns:1fr}.tech{border:0;padding:0}.says li{grid-column:1/-1}}
 
@@ -199,7 +199,7 @@ footer{font-size:14px;opacity:.7}
   #lavori>.intro{grid-area:2/1}
   #lavori>.btn{grid-area:3/1;justify-self:start;align-self:start}
   #lavori>div{grid-area:1/2/4/3;align-self:center}
-  #lavori .screen{width:min(100%,(100vh - 330px)*2)}
+  #lavori .screen{width:min(100%,(100vh - 350px)*2)}
 
   #contatti{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:center;column-gap:clamp(40px,5vw,100px);row-gap:24px}
   #contatti>h2,#contatti>footer{grid-column:1/-1}
@@ -225,6 +225,12 @@ footer{font-size:14px;opacity:.7}
   .line{padding-left:22px}.line::before{left:3px}.line time{position:static;display:block;margin-bottom:6px}.line li::after{left:-25px;top:8px}
   .card{flex-direction:column;align-items:flex-start}.logos{flex-direction:row}
   .screen{aspect-ratio:2/1}
+  /* lavori: testi a tutta larghezza e quattro pulsanti uguali */
+  #lavori .intro,#lavori .caption{max-width:none;text-align:justify;hyphens:auto}
+  #lavori .caption{margin:22px 0 20px;min-height:0}
+  #lavori .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #lavori .tabs button{padding:11px 8px}
+  #lavori .btn{align-self:stretch;text-align:center}
   .lang-switch button{padding:9px 12px}
   .cert a{display:inline-block;padding:7px 0}.mail{padding:8px 0}
 
