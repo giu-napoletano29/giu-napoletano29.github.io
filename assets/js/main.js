@@ -317,7 +317,7 @@
       const [, subject, text] = list[i];
       $('draft').textContent = text;
       $('send').href = `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
-      $('wa').href = `https://wa.me/393281348501?text=${encodeURIComponent(text)}`;
+      $('wa').href = `https://wa.me/naporwave?text=${encodeURIComponent(text)}`;
     });
     $('copy').textContent = UI[lang].copy;
   }
