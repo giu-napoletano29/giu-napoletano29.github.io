@@ -13,7 +13,7 @@ img{display:block;max-width:100%;height:auto}
 h1,h2,h3{font-family:Fraunces,serif;font-weight:300;letter-spacing:-.025em;line-height:1.04}
 h2{font-size:clamp(44px,5.4vw,88px)}
 [hidden]{display:none!important}
-.layout{display:grid;grid-template-columns:minmax(260px,27%) minmax(0,1fr)}
+.layout{display:grid;grid-template-columns:clamp(250px,21%,320px) minmax(0,1fr)}
 
 .side{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px 22px;border-right:1px solid var(--line)}
 .top{position:sticky;top:0;z-index:9;height:var(--bar);display:flex;align-items:stretch;gap:12px;background:var(--night);border-bottom:1px solid var(--line);padding:0 clamp(12px,3vw,48px)}
@@ -33,6 +33,7 @@ html:not(.js) .layout{display:block}
 .board{width:min(100% - 12px,250px,32vh)}
 .board{position:relative;aspect-ratio:1;background:conic-gradient(#6c7fa6 25%,#d9d4cc 0 50%,#6c7fa6 0 75%,#d9d4cc 0) 0 0/25% 25%;border:6px solid #07102a;box-sizing:content-box}
 .still .pc{transition:none!important}
+.moverow{display:none}
 .pc{position:absolute;width:12.5%;height:12.5%;transition:left .42s ease,top .42s ease,opacity .3s}
 .pc svg{width:100%;height:100%;display:block;stroke-width:4;stroke-linejoin:round}
 .pc.w svg{fill:#fffaf0;stroke:#14201b}
@@ -43,7 +44,7 @@ html:not(.js) .layout{display:block}
 .note::before,.note::after{content:"";position:absolute;right:0;width:18px;height:18px}
 .note::before{bottom:100%;background:radial-gradient(circle at 0 0,transparent 18px,var(--tint) 18.5px)}
 .note::after{top:100%;background:radial-gradient(circle at 0 100%,transparent 18px,var(--tint) 18.5px)}
-.note p{font-family:Fraunces,serif;font-weight:300;font-size:19px;line-height:1.32;margin-bottom:6px}
+.note p{font-family:Fraunces,serif;font-style:italic;font-weight:200;font-size:19px;line-height:1.32;margin-bottom:6px}
 .note output{font-family:Fraunces,serif;font-size:18px;margin-right:14px;font-variant-numeric:tabular-nums}
 .again{font-size:13px;opacity:.75;text-decoration:underline;text-underline-offset:3px}
 [data-s=lavori] .note{--tint:#f5eee5;--ink:#0b1634}
@@ -173,14 +174,8 @@ footer{font-size:14px;opacity:.7}
 @media(min-width:901px) and (max-width:1200px){.about{grid-template-columns:1fr}.photo{max-width:300px}}
 @media(max-width:900px){
   body{padding-bottom:76px;font-size:17px}
-  /* il nome viene prima della scacchiera */
-  .layout{display:flex;flex-direction:column}
-  main{display:contents}
-  section{order:2}#chi-sono{order:0}
-  .side{order:1;position:static;height:auto;border:0;padding:20px 20px 24px}
-  #dots{display:none}
-  .board{width:min(100% - 12px,330px)}
-  .note{margin:0;border-radius:18px}.note::before,.note::after{display:none}
+  .layout{display:block}
+  .side{display:none}
   :root{--bar:0px}
   .top{position:static;height:0;padding:0;border:0;background:none}
   .nav{position:fixed;z-index:9;left:0;right:0;bottom:0;background:var(--night);border-top:1px solid var(--line);padding:6px 4px}
@@ -194,8 +189,16 @@ footer{font-size:14px;opacity:.7}
   .line{padding-left:22px}.line::before{left:3px}.line time{position:static;display:block;margin-bottom:6px}.line li::after{left:-25px;top:8px}
   .card{flex-direction:column;align-items:flex-start}.logos{flex-direction:row}
   .screen{aspect-ratio:4/3}
+
+  /* frase e mossa restano in secondo piano rispetto ai contenuti */
+  .moverow{display:flex;flex:none;align-items:center;gap:14px;margin-top:-14px}
+  .said{flex:1;min-width:0;padding-left:10px;border-left:1px solid currentColor;font-family:Fraunces,serif;font-style:italic;font-weight:200;font-size:15px;line-height:1.4;opacity:.72}
+  .strip{position:relative;overflow:hidden;flex:none;width:72px;height:72px;border-radius:8px;cursor:pointer;opacity:.6}
+  .strip>*{position:absolute;width:33.3334%;height:33.3334%}
+  .strip .sq{background:#d9d4cc}.strip .sq.dark{background:#6c7fa6}
+  .strip .mark{opacity:.55}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pc,.mark,.seal{transition:none}.in>*,.letter p,.screen img,.panel,.line li::after{animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pc,.strip .pc,.mark,.seal{transition:none}.in>*,.letter p,.screen img,.panel,.line li::after{animation:none!important}}
 /* cambio sezione dal menu: la nuova scorre sopra la vecchia, la scacchiera resta ferma */
 @media(min-width:901px){.side{view-transition-name:side}}
 .nav{view-transition-name:nav}

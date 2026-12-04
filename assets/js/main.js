@@ -198,6 +198,61 @@
     $('why-move').textContent = UI[lang].why[on];
   }
 
+  /* su telefono la scacchiera grande non c'e': sotto ogni titolo stanno la frase
+     e un riquadro 3x3 intorno alla mossa. Per ogni sezione, prima colonna (0 = a)
+     e traversa piu' alta del riquadro */
+  const VIEW = [[2, 3], [0, 8], [0, 5], [1, 7], [2, 8]];
+
+  function closeUp(i) {
+    const [file, rank] = VIEW[i], n = SEC[i].ply, m = MOVES[n - 1];
+    const box = document.createElement('div');
+    box.className = 'strip';
+    box.setAttribute('aria-hidden', 'true');
+    const add = cls => { const d = document.createElement('div'); d.className = cls; box.appendChild(d); return d; };
+    const place = (e, s) => {
+      e.style.left = (s.charCodeAt(0) - 97 - file) * 100 / 3 + '%';
+      e.style.top = (rank - s[1]) * 100 / 3 + '%';
+    };
+    for (let k = 0; k < 9; k++) {
+      const f = file + k % 3, r = rank - (k / 3 | 0);
+      place(add((f + r) % 2 ? 'sq dark' : 'sq'), String.fromCharCode(97 + f) + r);
+    }
+    [m.slice(0, 2), m.slice(2)].forEach(s => place(add('mark'), s));
+    const own = {};
+    ids.forEach(id => { own[id] = add('pc ' + start[id][0]); own[id].innerHTML = svg(start[id][1]); });
+    const set = ply => {
+      ids.forEach(id => { own[id].style.opacity = 0; });
+      for (const [s, id] of Object.entries(pos[ply])) { place(own[id], s); own[id].style.opacity = 1; }
+    };
+    let wait = 0;
+    const run = () => {
+      clearTimeout(wait);
+      box.classList.add('still');
+      set(n - 1);
+      void box.offsetWidth;
+      box.classList.remove('still');
+      wait = setTimeout(() => set(n), 600);
+    };
+    set(n - 1);
+    box.addEventListener('click', run);
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(([entry]) => { if (entry.isIntersecting) run(); }, { threshold: .8 }).observe(box);
+    } else set(n);
+    return box;
+  }
+
+  const said = SEC.map((s, i) => {
+    const row = document.createElement('div'), p = document.createElement('p');
+    row.className = 'moverow';
+    p.className = 'said';
+    row.append(p, closeUp(i));
+    $(s.id).querySelector('h1,h2').after(row);
+    return p;
+  });
+  function renderSaid() {
+    said.forEach((p, j) => { p.textContent = UI[lang].why[j]; });
+  }
+
   /* una sola mossa per sezione: prepara la posizione, poi muove */
   function play() {
     clearTimeout(timer);
@@ -286,6 +341,7 @@
     document.querySelectorAll('.lang-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === next)));
     renderWork();
     renderContact();
+    renderSaid();
     if (on >= 0) caption();
     if (remember) { try { localStorage.setItem('gn-lang', next); } catch (e) { /* modalità privata */ } }
   }
