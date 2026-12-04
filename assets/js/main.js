@@ -150,6 +150,8 @@
   const links = [...$('nav').querySelectorAll('a')];
   links.forEach(a => a.insertAdjacentHTML('afterbegin', svg(a.dataset.piece)));
   SEC.forEach(s => $(s.id).querySelector('h1,h2').insertAdjacentHTML('afterbegin', svg(s.p, 'piece')));
+  /* il pezzo della sezione, grande e appena visibile, nello spazio libero (solo desktop) */
+  SEC.forEach(s => $(s.id).insertAdjacentHTML('beforeend', svg(s.p, 'big')));
 
   /* ----------------------------------------------------------
      3. La partita: Morphy – Brunswick e Isouard, 1858
