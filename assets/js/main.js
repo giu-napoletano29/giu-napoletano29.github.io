@@ -373,7 +373,6 @@
     on = i;
     links.forEach((a, j) => a.setAttribute('aria-current', String(i === j)));
     $(SEC[i].id).classList.add('in');
-    side.dataset.s = SEC[i].id;
     play();
   }
 
@@ -382,6 +381,35 @@
     let i = 0;
     SEC.forEach((s, j) => { if ($(s.id).getBoundingClientRect().top < limit) i = j; });
     select(i);
+    tint();
+  }
+
+  /* linguetta e biglietto hanno sempre il colore dello sfondo che toccano */
+  const TONE = {
+    'chi-sono': ['#0b1634', '#1e3c6e'], lavori: ['#f5eee5', '#f5eee5'], servizi: ['#1e3c6e', '#1e3c6e'],
+    esperienza: ['#101f47', '#0b1634'], contatti: ['#ebae7f', '#ebae7f']
+  };
+  const rgb = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16));
+  const mix = (a, b, t) => a.map((v, k) => v + (b[k] - v) * Math.min(1, Math.max(0, t)));
+
+  /* y = punto di contatto */
+  function paint(el, y) {
+    const boxes = SEC.map(s => $(s.id).getBoundingClientRect());
+    const i = boxes.reduce((last, r, k) => r.top <= y ? k : last, 0);
+    const [from, to] = TONE[SEC[i].id].map(rgb);
+    const c = mix(from, to, (y - boxes[i].top) / boxes[i].height);
+    const light = c[0] * .299 + c[1] * .587 + c[2] * .114 > 140;
+    el.style.setProperty('--tint', `rgb(${c.map(Math.round)})`);
+    el.style.setProperty('--ink', light ? '#0b1634' : '#f5eee5');
+  }
+
+  function tint() {
+    const bar = $('nav').getBoundingClientRect();
+    const note = side.querySelector('.note');
+    const box = note.getBoundingClientRect();
+    /* il colore sta sulla singola voce: quella che si sta spegnendo tiene il suo */
+    paint(links[on], innerWidth > 900 ? bar.bottom + 1 : bar.top - 1);
+    if (box.height) paint(note, box.top + box.height / 2);
   }
 
   document.addEventListener('click', e => {
