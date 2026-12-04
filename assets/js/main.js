@@ -459,7 +459,7 @@
 
   /* il riquadro segue le sezioni che ha dietro, confine compreso */
   /* sempre più chiaro di ciò che ha dietro: quasi un foglio sulle sezioni chiare, un velo sul blu */
-  const face = c => css(mix(c, rgb('#ffffff'), lightness(c) > 140 ? .75 : .1));
+  const face = c => css(mix(c, rgb('#ffffff'), lightness(c) > 220 ? .35 : lightness(c) > 140 ? .75 : .1));
   function band(boxes, y0, y1) {
     const stops = [];
     boxes.forEach((r, i) => {
