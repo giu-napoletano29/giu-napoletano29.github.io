@@ -81,7 +81,6 @@ section{scroll-margin-top:var(--bar);min-height:calc(100vh - var(--bar));padding
 .panel span:nth-child(even){color:var(--peach);padding-left:1.2em}
 .screen [hidden]{display:none}
 @keyframes fade{from{opacity:0}}
-.mine{font-weight:600;margin-bottom:10px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{padding:10px 20px;border-radius:99px;border:1px solid #0b163440}
 .tabs button[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
@@ -210,6 +209,8 @@ footer{font-size:14px;opacity:.7}
   .line{padding-left:22px}.line::before{left:3px}.line time{position:static;display:block;margin-bottom:6px}.line li::after{left:-25px;top:8px}
   .card{flex-direction:column;align-items:flex-start}.logos{flex-direction:row}
   .screen{aspect-ratio:2/1}
+  .lang-switch button{padding:9px 12px}
+  .cert a{display:inline-block;padding:7px 0}.mail{padding:8px 0}
 
   /* frase e mossa restano in secondo piano rispetto ai contenuti */
   .moverow{display:flex;flex:none;align-items:center;gap:14px;margin-top:-14px}

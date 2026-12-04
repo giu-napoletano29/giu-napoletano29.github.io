@@ -1,6 +1,6 @@
 # giuseppenapoletano.dev
 
-Sito vetrina dell'attività freelance di **Giuseppe Napoletano** — Software Engineer & Soluzioni Cloud.
+Sito vetrina dell'attività freelance di **Giuseppe Napoletano** — Software Engineer & Cloud Engineer.
 Ospitato su GitHub Pages, dominio [giuseppenapoletano.dev](https://giuseppenapoletano.dev).
 
 ## Com'è fatto
@@ -13,7 +13,7 @@ index.html            pagina unica: chi sono, lavori, servizi, esperienza, conta
 404.html              pagina di errore
 assets/css/style.css  stile (palette "crepuscolo", Fraunces + Inter Tight)
 assets/js/main.js     lingua IT/EN, scacchiera, passaggi fra sezioni, contatti
-images/               foto, logo e screenshot dei progetti
+images/               foto, loghi e screenshot dei progetti (quelli di Lavori in formato 2:1)
 service-worker.js     kill switch del service worker VuePress precedente
 sitemap.xml           sitemap
 CNAME                 dominio personalizzato
@@ -25,6 +25,8 @@ La partita e' Morphy contro il duca di Brunswick e il conte Isouard (Parigi, 185
 Ogni sezione mostra una sola mossa del proprio pezzo: Re (Chi sono), Donna (Lavori),
 Cavallo (Servizi), Alfiere (Esperienza), Torre (Contatti, matto).
 La semimossa di ogni sezione e' in `SEC`, le frasi in `UI.it.why` / `UI.en.why`.
+Su telefono la scacchiera grande non compare e ogni sezione mostra un riquadro 3x3
+intorno alla mossa (`VIEW` in `main.js`).
 
 ## Bilingue
 

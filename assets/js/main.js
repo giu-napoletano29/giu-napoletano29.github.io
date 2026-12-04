@@ -33,8 +33,7 @@
     'about.more': 'I come from the backend and have moved towards the cloud. I start from the process of the people who will use the software and follow it to production, and beyond. Away from the screen, I play chess.',
     'about.write': 'Write to me',
     'about.see': 'See a project',
-    'work.intro': 'A fitness and athletics centre needed a single place to present itself, look after its members and run daily activity. I built the platform.',
-    'work.mine': 'What I did',
+    'work.intro': 'At this fitness and athletics centre the owner used to record sign-ups by hand and juggle shifts over WhatsApp and text messages. Absences and make-up sessions were passed on by word of mouth. I built the platform that keeps it all in one place.',
     'work.visit': 'Visit oadfitness.it ↗',
     'sol.title': 'Sound familiar?',
     'sol.1.q': 'No off-the-shelf software works the way we do.',
@@ -53,7 +52,7 @@
     'sol.5.t': 'Cloud and DevOps',
     'sol.5.d': 'Release pipelines and environments that can be rebuilt from code.',
     'exp.title': 'Experience',
-    'exp.job': 'Edilportale.com (Mondadori Digital), Bari. Since December 2021 I have been working on Archiproducts.com: backend services, APIs and releases.',
+    'exp.job': 'Edilportale.com (Mondadori Digital), Bari. Since December 2021 on Archiproducts.com, handling backend, APIs and releases.',
     'edu.title': 'BSc in Computer Science',
     'edu.note': 'University of Bari Aldo Moro, with a study period in Spain.',
     'cert.verify': 'Verify the badge ↗',
@@ -67,7 +66,7 @@
     'tech.1.d': "I work with C# and Java day to day, and I'm happy to try new environments.",
     'tech.micro': 'Microservices',
     'tech.2.t': 'Data and access',
-    'tech.2.d': "I pick the store based on how the data will be used.",
+    'tech.2.d': "I pick the database to suit the data.",
     'tech.3.t': 'Releases',
     'tech.3.d': "I take code to production with containers and pipelines.",
     'tech.4.d': "I build architectures and describe them as code.",
@@ -90,10 +89,10 @@
       ],
       pieces: { N: 'C', B: 'A', R: 'T', Q: 'D', K: 'R' },
       work: [
-        ['Area iscritti', 'oadfitness-area', "Ho sviluppato l'area riservata: prossimo allenamento, scadenze, avanzamento, assenze e recuperi."],
+        ['Area iscritti', 'oadfitness-area', "Nell'area riservata ogni iscritto trova il prossimo allenamento, le scadenze, i progressi, le assenze e i recuperi."],
         ['Gestione interna', ['Iscritti', 'Turni', 'Sale'], "Ho costruito gli strumenti con cui la direzione segue l'attività di ogni giorno."],
         ['Sito pubblico', 'oadfitness-orari', 'Ho realizzato le pagine pubbliche, con gli orari di apertura calcolati dinamicamente.'],
-        ['Rilascio e cloud', ['Progettazione', 'Sviluppo', 'Rilascio', 'Infrastruttura'], "Ho seguito tutto il percorso, e conduco l'infrastruttura su cui gira."]
+        ['Rilascio e cloud', ['Progettazione', 'Sviluppo', 'Rilascio', 'Infrastruttura'], "Ho seguito tutto il percorso, e gestisco l'infrastruttura su cui gira."]
       ],
       contact: [
         ['Ho un progetto', 'Un progetto da realizzare', 'Ciao Giuseppe, ho un progetto in mente e vorrei capire se puoi aiutarmi.'],
@@ -111,7 +110,7 @@
       ],
       pieces: {},
       work: [
-        ['Members area', 'oadfitness-area', 'I built the members area: next session, expiry dates, progress, absences and make-up sessions.'],
+        ['Members area', 'oadfitness-area', 'In the members area people find their next session, expiry dates, progress, absences and make-up sessions.'],
         ['Management tools', ['Members', 'Shifts', 'Rooms'], 'I built the tools the management uses to follow daily activity.'],
         ['Public website', 'oadfitness-orari', 'I made the public pages, with opening hours calculated dynamically.'],
         ['Release and cloud', ['Design', 'Development', 'Release', 'Infrastructure'], 'I followed the whole journey, and I run the infrastructure it lives on.']
