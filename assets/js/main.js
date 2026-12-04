@@ -90,9 +90,9 @@
       ],
       pieces: { N: 'C', B: 'A', R: 'T', Q: 'D', K: 'R' },
       work: [
-        ['Area iscritti', 'oadfitness', "Ho sviluppato l'area riservata: prossimo allenamento, scadenze, avanzamento, assenze e recuperi."],
+        ['Area iscritti', 'oadfitness-area', "Ho sviluppato l'area riservata: prossimo allenamento, scadenze, avanzamento, assenze e recuperi."],
         ['Gestione interna', ['Iscritti', 'Turni', 'Sale'], "Ho costruito gli strumenti con cui la direzione segue l'attività di ogni giorno."],
-        ['Sito pubblico', 'oadfitness-home', 'Ho realizzato le pagine pubbliche, con gli orari di apertura calcolati dinamicamente.'],
+        ['Sito pubblico', 'oadfitness-orari', 'Ho realizzato le pagine pubbliche, con gli orari di apertura calcolati dinamicamente.'],
         ['Rilascio e cloud', ['Progettazione', 'Sviluppo', 'Rilascio', 'Infrastruttura'], "Ho seguito tutto il percorso, e conduco l'infrastruttura su cui gira."]
       ],
       contact: [
@@ -111,9 +111,9 @@
       ],
       pieces: {},
       work: [
-        ['Members area', 'oadfitness', 'I built the members area: next session, expiry dates, progress, absences and make-up sessions.'],
+        ['Members area', 'oadfitness-area', 'I built the members area: next session, expiry dates, progress, absences and make-up sessions.'],
         ['Management tools', ['Members', 'Shifts', 'Rooms'], 'I built the tools the management uses to follow daily activity.'],
-        ['Public website', 'oadfitness-home', 'I made the public pages, with opening hours calculated dynamically.'],
+        ['Public website', 'oadfitness-orari', 'I made the public pages, with opening hours calculated dynamically.'],
         ['Release and cloud', ['Design', 'Development', 'Release', 'Infrastructure'], 'I followed the whole journey, and I run the infrastructure it lives on.']
       ],
       contact: [
@@ -360,51 +360,7 @@
   document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang, true)));
 
   /* ----------------------------------------------------------
-     6. Disegno a puntini
-     ---------------------------------------------------------- */
-  const canvas = $('dots'), ctx = canvas.getContext('2d'), N = 48;
-  function mask(t) {
-    const o = document.createElement('canvas');
-    o.width = o.height = N;
-    const g = o.getContext('2d', { willReadFrequently: true });
-    g.scale(N / 100, N / 100);
-    g.fillStyle = '#fff';
-    g.fill(new Path2D(SHAPE[t]));
-    g.fill(new Path2D(BASE));
-    const data = g.getImageData(0, 0, N, N).data;
-    return Array.from({ length: N * N }, (_, k) => data[k * 4 + 3] / 255);
-  }
-  const masks = SEC.map(s => mask(s.p)), dots = new Array(N * N).fill(0);
-  let raf = 0;
-
-  function draw() {
-    const W = canvas.clientWidth, H = canvas.clientHeight, S = Math.min(W, H), step = S / N;
-    const ox = (W - S) / 2, oy = (H - S) / 2;
-    let moving = false;
-    ctx.clearRect(0, 0, W, H);
-    for (let k = 0; k < N * N; k++) {
-      const target = masks[on][k];
-      dots[k] += (target - dots[k]) * (calm ? 1 : .05 + ((k * 37) % 13) / 150);
-      if (Math.abs(target - dots[k]) > .02) moving = true; else dots[k] = target;
-      const v = dots[k];
-      ctx.fillStyle = v > .3 ? `rgba(235,174,127,${.45 + v * .55})` : 'rgba(245,238,229,.08)';
-      ctx.beginPath();
-      ctx.arc(ox + (k % N + .5) * step, oy + ((k / N | 0) + .5) * step, step * (v > .3 ? .2 + .22 * v : .16), 0, 7);
-      ctx.fill();
-    }
-    raf = moving ? requestAnimationFrame(draw) : 0;
-  }
-  const kick = () => { if (on >= 0 && !raf && canvas.clientWidth) raf = requestAnimationFrame(draw); };
-  function size() {
-    const d = devicePixelRatio || 1;
-    canvas.width = canvas.clientWidth * d;
-    canvas.height = canvas.clientHeight * d;
-    ctx.setTransform(d, 0, 0, d, 0, 0);
-    kick();
-  }
-
-  /* ----------------------------------------------------------
-     7. Sezione attiva e passaggio fra sezioni
+     6. Sezione attiva e passaggio fra sezioni
      ---------------------------------------------------------- */
   const side = document.querySelector('.side');
 
@@ -415,7 +371,6 @@
     $(SEC[i].id).classList.add('in');
     side.dataset.s = SEC[i].id;
     play();
-    kick();
   }
 
   function spy() {
@@ -450,15 +405,14 @@
   });
 
   addEventListener('scroll', spy, { passive: true });
-  addEventListener('resize', () => { size(); spy(); });
+  addEventListener('resize', spy);
 
   applyLang(initialLang(), false);
   $('year').textContent = new Date().getFullYear();
   spy();
-  size();
 
   /* ----------------------------------------------------------
-     8. Pulizia del vecchio service worker VuePress
+     7. Pulizia del vecchio service worker VuePress
      Chi ha visitato il sito precedente ha ancora una cache attiva
      che servirebbe la vecchia pagina: qui la smontiamo.
      ---------------------------------------------------------- */

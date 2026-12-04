@@ -29,7 +29,6 @@ h2{font-size:clamp(44px,5.4vw,88px)}
 main:focus,section:focus{outline:none}
 html:not(.js) .side{display:none}
 html:not(.js) .layout{display:block}
-#dots{width:100%;flex:0 1 130px;min-height:0}
 .board{width:min(100% - 12px,250px,32vh)}
 .board{position:relative;aspect-ratio:1;background:conic-gradient(#6c7fa6 25%,#d9d4cc 0 50%,#6c7fa6 0 75%,#d9d4cc 0) 0 0/25% 25%;border:6px solid #07102a;box-sizing:content-box}
 .still .pc{transition:none!important}
@@ -92,7 +91,6 @@ section{scroll-margin-top:var(--bar);min-height:calc(100vh - var(--bar));padding
 .says{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
 .says li{grid-column:span 3;border:1px solid var(--line);border-radius:22px 22px 22px 4px;padding:22px 26px;display:flex;flex-direction:column;gap:12px;background:#ffffff0a}
 .says li:first-child{grid-column:1/-1;background:var(--peach);color:var(--night);border-color:var(--peach)}
-.says li:nth-child(4){background:var(--cream);color:var(--night);border-radius:22px 22px 4px 22px}
 .says q{font-family:Fraunces,serif;font-weight:300;font-size:clamp(21px,1.9vw,32px);line-height:1.2;quotes:"«" "»"}
 .says li:first-child q{font-size:clamp(26px,2.8vw,46px)}
 .says p{font-size:16px;line-height:1.4;margin-top:auto}
@@ -211,7 +209,7 @@ footer{font-size:14px;opacity:.7}
   .photo{max-width:340px}
   .line{padding-left:22px}.line::before{left:3px}.line time{position:static;display:block;margin-bottom:6px}.line li::after{left:-25px;top:8px}
   .card{flex-direction:column;align-items:flex-start}.logos{flex-direction:row}
-  .screen{aspect-ratio:4/3}
+  .screen{aspect-ratio:2/1}
 
   /* frase e mossa restano in secondo piano rispetto ai contenuti */
   .moverow{display:flex;flex:none;align-items:center;gap:14px;margin-top:-14px}
