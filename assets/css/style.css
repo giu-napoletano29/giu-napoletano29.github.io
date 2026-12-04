@@ -66,7 +66,7 @@ html:not(.js) .layout{display:block}
 h1 .piece{display:block;width:.5em;height:.5em;margin:0 0 .12em -.06em}
 .big{display:none}
 @media(min-width:901px){
-  section>*,.about>*{position:relative;z-index:1}
+  section>*,.about>*,.story>*{position:relative;z-index:1}
   section>.big{display:block;position:absolute;z-index:0;height:112%;width:auto;aspect-ratio:1;right:-14%;bottom:-16%;fill:currentColor;opacity:.045;pointer-events:none;animation:none}
   /* in Esperienza l'Alfiere sta in alto e sfuma prima delle etichette delle tecnologie */
   #esperienza>.big{top:-1%;bottom:auto;right:-11%;height:66%;opacity:.07;-webkit-mask-image:linear-gradient(#000 42%,#0000 66%);mask-image:linear-gradient(#000 42%,#0000 66%)}
@@ -93,6 +93,9 @@ section{scroll-margin-top:var(--bar);min-height:calc(100vh - var(--bar));padding
 
 #lavori{background:var(--cream);color:var(--night)}
 #lavori .btn{align-self:flex-start}
+/* testo e pulsante stanno insieme: affiancati alla schermata sugli schermi larghi, separati altrove */
+.story{display:contents}
+@media(max-width:1200px){#lavori .story>.btn{order:1}.in>.story>*{animation:rise .8s .1s cubic-bezier(.2,.7,.2,1) both}}
 .intro{font-size:21px;max-width:36em;margin-top:-14px}
 .screen{border-radius:14px;overflow:hidden;box-shadow:0 50px 80px -40px #0b163499;background:#17171a;aspect-ratio:2/1;position:relative}
 .screen img{width:100%;height:100%;object-fit:cover;object-position:top;animation:fade .5s}
@@ -214,11 +217,11 @@ footer{font-size:14px;opacity:.7}
   .photo{grid-area:1/2/3/3;max-width:min(520px,62vh);align-self:center;justify-self:end}
 
   /* Lavori: titolo grande su tutta la larghezza, sotto testo e schermata */
-  #lavori{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);grid-template-rows:auto auto auto;align-content:center;column-gap:clamp(32px,3vw,64px);row-gap:22px}
+  #lavori{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);grid-template-rows:auto auto;align-content:center;column-gap:clamp(32px,3vw,64px);row-gap:22px}
   #lavori>h2{grid-area:1/1/2/3;font-size:clamp(56px,13vh,128px)}
-  #lavori>.intro{grid-area:2/1;font-size:clamp(17px,2.4vh,22px)}
-  #lavori>.btn{grid-area:3/1;justify-self:start;align-self:start}
-  #lavori>div{grid-area:2/2/4/3;align-self:start}
+  #lavori>.story{grid-area:2/1;align-self:start;display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+  #lavori .intro{font-size:clamp(17px,2.4vh,22px)}
+  #lavori>div:not(.story){grid-area:2/2;align-self:start}
   #lavori .screen{width:min(100%,max(420px,(100vh - 470px)*2))}
 
   /* Servizi: le schede riempiono la schermata */
@@ -288,7 +291,7 @@ footer{font-size:14px;opacity:.7}
   html{scroll-snap-type:y proximity}
   section{scroll-snap-align:start}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pc,.strip .pc,.mark,.note,.nav a,.nav a::before,.nav a::after{transition:none}.in>*,.letter p,.screen img,.panel,.line li::after{animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pc,.strip .pc,.mark,.note,.nav a,.nav a::before,.nav a::after{transition:none}.in>*,.in>.story>*,.letter p,.screen img,.panel,.line li::after{animation:none!important}}
 /* cambio sezione dal menu: la nuova scorre sopra la vecchia, la scacchiera resta ferma */
 @media(min-width:901px){.side{view-transition-name:side}}
 ::view-transition-old(side),::view-transition-old(nav){display:none}
